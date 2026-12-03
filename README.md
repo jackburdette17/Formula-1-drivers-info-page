@@ -8,6 +8,8 @@ Built with plain HTML, CSS, and JavaScript. No frameworks or build tools.
 
 Created by Jack Burdette (@jackburdette17).
 
+Live site: https://jackburdette17.github.io/Formula-1-drivers-info-page/
+
 How it works
 index.html shows a grid of team logos.
 Clicking a logo opens team.html?team=<teamid>, which shows the team's logo, a short bio, and its two drivers.
