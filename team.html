@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F1 2026 Team</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a href="index.html">F1 2026 Drivers</a></header>
+  <main id="content"></main>
+  <script src="data.js"></script>
+  <script>
+    const main = document.getElementById("content");
+    const team = teamById(getParam("team"));
+    if (!team) {
+      main.innerHTML = '<a class="back" href="index.html">Back to teams</a><h1>Team not found</h1>';
+    } else {
+      document.title = team.name + " | F1 2026";
+      document.documentElement.style.setProperty("--accent", team.color);
+      main.innerHTML = '<a class="back" href="index.html">Back to teams</a><h1></h1><p class="bio"></p>';
+      main.querySelector("h1").textContent = team.name;
+      main.querySelector(".bio").textContent = team.bio;
+      const logo = makeImg(team.id + ".jpg", team.name, "logo");
+      main.insertBefore(logo, main.querySelector("h1"));
+      const hint = document.createElement("p");
+      hint.className = "hint";
+      hint.textContent = "Click a driver's name to read more.";
+      main.appendChild(hint);
+      const row = document.createElement("div");
+      row.className = "drivers";
+      const detail = document.createElement("div");
+      detail.className = "driver-detail";
+      detail.hidden = true;
+      detail.setAttribute("aria-live", "polite");
+      let openBtn = null;
+
+      function show(d) {
+        detail.innerHTML = '<h2></h2><dl class="stats"></dl><p></p>';
+        detail.querySelector("h2").textContent = d.name;
+        const stats = [
+          ["Age", ageFrom(d.born)],
+          ["Born", d.place],
+          ["Started karting at", "Age " + d.karting],
+          ["Current team", team.name]
+        ];
+        stats.forEach(s => {
+          const box = document.createElement("div");
+          box.className = "stat";
+          const dt = document.createElement("dt"); dt.textContent = s[0];
+          const dd = document.createElement("dd"); dd.textContent = s[1];
+          box.appendChild(dt); box.appendChild(dd);
+          detail.querySelector(".stats").appendChild(box);
+        });
+        detail.querySelector("p").textContent = d.bio;
+        detail.hidden = false;
+      }
+
+      driversOf(team.id).forEach(d => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "driver-card";
+        btn.textContent = d.name;
+        btn.setAttribute("aria-expanded", "false");
+        btn.onclick = () => {
+          if (openBtn) { openBtn.classList.remove("active"); openBtn.setAttribute("aria-expanded", "false"); }
+          if (openBtn === btn) { openBtn = null; detail.hidden = true; return; }
+          openBtn = btn;
+          btn.classList.add("active");
+          btn.setAttribute("aria-expanded", "true");
+          show(d);
+        };
+        row.appendChild(btn);
+      });
+      main.appendChild(row);
+      main.appendChild(detail);
+    }
+  </script>
+</body>
+</html>
