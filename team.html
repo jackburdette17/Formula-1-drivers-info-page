@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F1 2026 Team</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a href="index.html">F1 2026 Drivers</a></header>
+  <main id="content"></main>
+  <script src="data.js"></script>
+  <script>
+    const main = document.getElementById("content");
+    const team = teamById(getParam("team"));
+    if (!team) {
+      main.innerHTML = '<a class="back" href="index.html">Back to teams</a><h1>Team not found</h1>';
+    } else {
+      document.title = team.name + " | F1 2026";
+      document.documentElement.style.setProperty("--accent", team.color);
+      main.innerHTML = '<a class="back" href="index.html">Back to teams</a><h1></h1><p class="bio"></p>';
+      main.querySelector("h1").textContent = team.name;
+      main.querySelector(".bio").textContent = team.bio;
+      const logo = makeImg(team.id + ".jpg", team.name, "logo");
+      main.insertBefore(logo, main.querySelector("h1"));
+      const row = document.createElement("div");
+      row.className = "drivers";
+      driversOf(team.id).forEach(d => {
+        const card = document.createElement("div");
+        card.className = "driver-card";
+        card.textContent = d.name;
+        row.appendChild(card);
+      });
+      main.appendChild(row);
+    }
+  </script>
+</body>
+</html>
