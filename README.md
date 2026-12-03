@@ -42,4 +42,14 @@ To change a logo, replace the .jpg with a new one using the same filename.
 If images are ever moved to a subfolder, change the IMAGE_PATH setting at the top of data.js.
 Notes
 
-Team and driver details were written as a starting point and should be double-checked before publishing.
+
+For this assignment, the parts of it I did by hand were:
+The driver descriptions
+The team descriptions
+Assigning colors
+Uploading images
+setting a base code framework for claude.
+
+What was done by AI:
+The intricate details of making the different parts "clickable" inside the website
+building the rest of the code around the descriptions and driver images.
